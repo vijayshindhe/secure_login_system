@@ -18,8 +18,32 @@ footer{background:#1f2937;color:#fff;padding:20px;margin-top:50px}
 </style>
 </head>
 <body>
+
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">
+      <i class="bi bi-shield-lock-fill text-primary"></i> Secure Login System
+    </a>
+    <div>
+      <a href="/login" class="btn btn-outline-light btn-sm me-2">Login</a>
+      <a href="/register" class="btn btn-primary btn-sm">Register</a>
+    </div>
+  </div>
+</nav>
+
 <div class="container mt-4">
-    <h1 class="text-center fw-bold">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <h1 class="text-center fw-bold mt-2">
         <i class="bi bi-shield-lock-fill text-primary"></i>
         Secure Login System
     </h1>
@@ -30,7 +54,7 @@ footer{background:#1f2937;color:#fff;padding:20px;margin-top:50px}
 </div>
 
 
-<div class="container hero">
+<div class="container hero pt-2">
 <div class="row align-items-center g-4">
 <div class="col-lg-6">
 <h2 class="section-title">Welcome</h2>
@@ -62,27 +86,27 @@ bcrypt password hashing, session management and input validation.
 <div id="login">
 <form action="/login" method="POST">
 <div class="mb-3">
-<label>Email</label>
+<label class="form-label fw-semibold">Email</label>
 <input type="email" class="form-control" name="email" required>
 </div>
 <div class="mb-3">
-<label>Password</label>
+<label class="form-label fw-semibold">Password</label>
 <div class="input-group">
 <input id="lp" type="password" class="form-control" name="password" required>
 <button class="btn btn-outline-secondary" type="button" onclick="togglePwd('lp')"><i class="bi bi-eye"></i></button>
 </div>
 </div>
-<button class="btn btn-primary w-100">Login</button>
+<button class="btn btn-primary w-100 py-2 fw-semibold">Login</button>
 </form>
 </div>
 
 <div id="register" style="display:none">
 <form action="/register" method="POST">
-<div class="mb-3"><label>Username</label><input class="form-control" name="username"></div>
-<div class="mb-3"><label>Email</label><input type="email" class="form-control" name="email"></div>
-<div class="mb-3"><label>Password</label><input type="password" class="form-control" name="password"></div>
-<div class="mb-3"><label>Confirm Password</label><input type="password" class="form-control" name="confirm_password"></div>
-<button class="btn btn-success w-100">Create Account</button>
+<div class="mb-3"><label class="form-label fw-semibold">Username</label><input class="form-control" name="username" required></div>
+<div class="mb-3"><label class="form-label fw-semibold">Email</label><input type="email" class="form-control" name="email" required></div>
+<div class="mb-3"><label class="form-label fw-semibold">Password</label><input type="password" class="form-control" name="password" required></div>
+<div class="mb-3"><label class="form-label fw-semibold">Confirm Password</label><input type="password" class="form-control" name="confirm_password" required></div>
+<button class="btn btn-success w-100 py-2 fw-semibold">Create Account</button>
 </form>
 </div>
 
@@ -104,6 +128,7 @@ bcrypt password hashing, session management and input validation.
 <small>Built with Flask • SQLite • Bootstrap • bcrypt</small>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 function showRegister(){
 document.getElementById('login').style.display='none';

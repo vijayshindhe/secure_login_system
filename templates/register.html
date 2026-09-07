@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - Secure Login System</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+body { background: #f3f4f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1f2937; }
+.auth-card { border: 0; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+.password-requirements { font-size: 0.85rem; color: #6b7280; }
+footer { background: #1f2937; color: #fff; padding: 20px; margin-top: 50px; }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">
+      <i class="bi bi-shield-lock-fill text-primary"></i> Secure Login System
+    </a>
+    <div>
+      <a href="/" class="btn btn-outline-light btn-sm me-2">Home</a>
+      <a href="/login" class="btn btn-primary btn-sm">Login</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <div class="card auth-card p-4">
+        <h3 class="fw-bold text-center mb-1">Create an Account</h3>
+        <p class="text-center text-muted mb-4">Join our secure authentication platform</p>
+
+        <form method="POST" action="/register">
+          {{ form.hidden_tag() if form else '' }}
+          
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Username</label>
+            <input type="text" name="username" class="form-control {% if form and form.username.errors %}is-invalid{% endif %}" value="{{ form.username.data if form and form.username.data else '' }}" required>
+            {% if form and form.username.errors %}
+              <div class="invalid-feedback">
+                {% for error in form.username.errors %}{{ error }} {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Email Address</label>
+            <input type="email" name="email" class="form-control {% if form and form.email.errors %}is-invalid{% endif %}" value="{{ form.email.data if form and form.email.data else '' }}" required>
+            {% if form and form.email.errors %}
+              <div class="invalid-feedback">
+                {% for error in form.email.errors %}{{ error }} {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Password</label>
+            <div class="input-group">
+              <input id="regPassword" type="password" name="password" class="form-control {% if form and form.password.errors %}is-invalid{% endif %}" required>
+              <button class="btn btn-outline-secondary" type="button" onclick="togglePwd('regPassword')">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            {% if form and form.password.errors %}
+              <div class="text-danger small mt-1">
+                {% for error in form.password.errors %}{{ error }}<br>{% endfor %}
+              </div>
+            {% endif %}
+            <div class="password-requirements mt-2">
+              <small class="d-block"><i class="bi bi-check-circle"></i> Minimum 8 characters</small>
+              <small class="d-block"><i class="bi bi-check-circle"></i> Uppercase & lowercase letters</small>
+              <small class="d-block"><i class="bi bi-check-circle"></i> Number & special character (!@#$%...)</small>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Confirm Password</label>
+            <div class="input-group">
+              <input id="regConfirmPassword" type="password" name="confirm_password" class="form-control {% if form and form.confirm_password.errors %}is-invalid{% endif %}" required>
+              <button class="btn btn-outline-secondary" type="button" onclick="togglePwd('regConfirmPassword')">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            {% if form and form.confirm_password.errors %}
+              <div class="text-danger small mt-1">
+                {% for error in form.confirm_password.errors %}{{ error }}<br>{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">
+            <i class="bi bi-person-plus-fill me-1"></i> Register
+          </button>
+        </form>
+
+        <div class="text-center mt-3">
+          <small class="text-muted">Already have an account? <a href="/login" class="text-primary text-decoration-none fw-semibold">Login here</a></small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="text-center">
+  <p class="mb-1"><strong>Secure Login System</strong></p>
+  <small>Built with Flask • SQLite • Bootstrap • bcrypt</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function togglePwd(id){
+  const el = document.getElementById(id);
+  el.type = el.type === 'password' ? 'text' : 'password';
+}
+</script>
+</body>
+</html>

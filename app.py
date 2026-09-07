@@ -32,6 +32,8 @@ def create_tables():
 
 @app.route('/')
 def home():
+    if current_user.is_authenticated:
+        return redirect(url_for('dashboard'))
     return render_template('index.html')
 
 
@@ -68,6 +70,11 @@ def register():
 
         return redirect(url_for('login'))
 
+    elif request.method == 'POST' and form.errors:
+        for field, errors in form.errors.items():
+            for error in errors:
+                flash(f"{error}", "danger")
+
     return render_template('register.html', form=form)
 
 
@@ -95,6 +102,11 @@ def login():
 
         else:
             flash("Invalid Email or Password", "danger")
+
+    elif request.method == 'POST' and form.errors:
+        for field, errors in form.errors.items():
+            for error in errors:
+                flash(f"{error}", "danger")
 
     return render_template('login.html', form=form)
 
