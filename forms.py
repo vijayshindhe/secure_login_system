@@ -94,3 +94,49 @@ class LoginForm(FlaskForm):
     )
 
     submit = SubmitField("Login")
+
+
+class TwoFactorVerifyForm(FlaskForm):
+
+    otp_code = StringField(
+        "Authentication Code",
+        validators=[
+            DataRequired(message="Verification code is required."),
+            Length(min=6, max=6, message="Code must be exactly 6 digits.")
+        ]
+    )
+
+    submit = SubmitField("Verify Code")
+
+    def validate_otp_code(self, otp_code):
+        if not re.match(r"^\d{6}$", otp_code.data.strip()):
+            raise ValidationError("Code must consist of 6 numeric digits.")
+
+
+class TwoFactorSetupForm(FlaskForm):
+
+    otp_code = StringField(
+        "6-Digit Verification Code",
+        validators=[
+            DataRequired(message="Please enter the 6-digit code from your authenticator app."),
+            Length(min=6, max=6, message="Code must be exactly 6 digits.")
+        ]
+    )
+
+    submit = SubmitField("Verify & Enable 2FA")
+
+    def validate_otp_code(self, otp_code):
+        if not re.match(r"^\d{6}$", otp_code.data.strip()):
+            raise ValidationError("Code must consist of 6 numeric digits.")
+
+
+class TwoFactorDisableForm(FlaskForm):
+
+    password = PasswordField(
+        "Current Password",
+        validators=[
+            DataRequired(message="Password is required to disable 2FA.")
+        ]
+    )
+
+    submit = SubmitField("Disable 2FA")

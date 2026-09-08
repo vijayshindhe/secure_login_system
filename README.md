@@ -1,65 +1,68 @@
-# 🔐 Secure Login System
+# 🔐 Secure Login System with Two-Factor Authentication (2FA)
 
-A secure web-based authentication system developed using **Flask**, **SQLite**, **Bootstrap**, and **bcrypt**. The project demonstrates modern authentication techniques, secure password storage, session management, and protection against common web application attacks.
+A secure web-based authentication system developed using **Flask**, **SQLite**, **Bootstrap**, **bcrypt**, and **TOTP 2FA (pyotp / qrcode)**. The project demonstrates modern authentication techniques, secure password storage, session management, Two-Factor Authentication via Authenticator Apps, and protection against common web application attacks.
 
 ---
 
 ## 📌 Project Overview
 
-The Secure Login System provides a secure authentication mechanism for web applications by implementing industry-standard security practices. Users can register, log in, access protected pages, and log out securely. Passwords are hashed using **bcrypt** before being stored in the database, ensuring that sensitive credentials are never saved in plain text.
-
-This project was developed to demonstrate secure coding practices in Flask and serves as a practical example of authentication and authorization in modern web development.
+The Secure Login System provides an enterprise-grade authentication mechanism for web applications by implementing industry-standard security practices:
+- **Primary Authentication**: Bcrypt-salted password hashing and validation.
+- **Secondary Authentication (2FA)**: Time-based One-Time Password (TOTP, RFC 6238) compatible with Google Authenticator, Microsoft Authenticator, Authy, and Apple Passwords.
+- **Self-Contained Security**: QR code generation is performed strictly in-memory without external third-party API dependencies to prevent credential and metadata leakage.
 
 ---
 
 ## ✨ Features
 
-* User Registration
-* Secure User Login
-* Password Hashing using bcrypt
-* SQLite Database Integration
-* Session Management with Flask-Login
-* Secure Logout
-* Input Validation
-* SQL Injection Protection using SQLAlchemy ORM
-* Responsive User Interface with Bootstrap
-* Password Visibility Toggle
+* **User Registration & Validation**: Email uniqueness check, password complexity enforcement.
+* **Secure User Login**: Dual-stage authentication supporting optional or required 2FA.
+* **Two-Factor Authentication (2FA)**:
+  * In-memory Base64 QR code provisioning.
+  * Secret key manual entry with one-click clipboard copy.
+  * 6-digit TOTP verification with time drift tolerance.
+  * 2FA Enable/Disable management with password confirmation.
+* **Password Hashing using bcrypt**: Adaptive cryptographic salt hashing.
+* **SQLite Database Integration**: ORM-backed persistence with automatic schema migration.
+* **Session Management with Flask-Login**: HTTPOnly session cookies and login protection.
+* **SQL Injection Protection**: Parameterized queries via SQLAlchemy ORM.
+* **Responsive User Interface**: Clean Bootstrap 5 interface with dark navbar and cybersecurity styling.
+* **Password Visibility Toggle**: Interactive show/hide password buttons.
 
 ---
 
 ## 🛡️ Security Features
 
-* Password hashing using **bcrypt**
-* SQL Injection prevention through SQLAlchemy ORM
-* Secure session management
-* Protected routes for authenticated users
-* Input validation
-* Password confirmation during registration
-* Secure logout functionality
+* **Password Hashing**: Bcrypt salt rounds ensuring resilience against dictionary and rainbow table attacks.
+* **Two-Factor Authentication (TOTP)**: RFC 6238 compliant 30-second rotating verification codes.
+* **SQL Injection Prevention**: 100% SQLAlchemy ORM queries (zero raw SQL).
+* **Session Security**: Session fixation protection and HTTPOnly cookies.
+* **CSRF Protection**: Integrated WTForms CSRF token protection.
+* **Input Sanitization & Normalization**: Case-insensitive email normalization and whitespace stripping.
+* **Password Complexity Enforcement**: Requires minimum 8 characters, uppercase, lowercase, numbers, and special characters.
 
 ---
 
 ## 🛠️ Technology Stack
 
 ### Backend
-
-* Python
-* Flask
-* Flask-Login
-* Flask-Bcrypt
-* SQLAlchemy
-* Flask-WTF
+* **Python 3.14+**
+* **Flask**: Web framework
+* **Flask-Login**: User session management
+* **Flask-Bcrypt**: Password hashing
+* **Flask-WTF / WTForms**: Form handling and CSRF validation
+* **SQLAlchemy / Flask-SQLAlchemy**: ORM database layer
+* **pyotp**: TOTP RFC 6238 token generation and verification
+* **qrcode & Pillow**: In-memory QR code image generation
 
 ### Frontend
-
-* HTML5
-* CSS3
-* Bootstrap 5
-* JavaScript
+* **HTML5 / CSS3**
+* **Bootstrap 5.3**
+* **Bootstrap Icons 1.11**
+* **Vanilla JavaScript**
 
 ### Database
-
-* SQLite
+* **SQLite 3**
 
 ---
 
@@ -68,159 +71,104 @@ This project was developed to demonstrate secure coding practices in Flask and s
 ```text
 secure-login-system/
 │
-├── app.py
-├── models.py
-├── forms.py
-├── requirements.txt
-├── database.db
+├── app.py                     # Main application routes & 2FA handlers
+├── models.py                  # User database model & TOTP methods
+├── forms.py                   # WTForms definitions & password/OTP validators
+├── requirements.txt           # Project dependencies
+├── database.db                # SQLite database (instance/database.db)
 │
 ├── templates/
-│   └── index.html
+│   ├── index.html             # Landing page & quick login/register modal
+│   ├── login.html             # Login credentials page
+│   ├── register.html          # Registration with password complexity meter
+│   ├── dashboard.html         # User dashboard & 2FA status management
+│   ├── 2fa_setup.html         # 2FA setup with QR code & secret key
+│   ├── 2fa_verify.html        # 2FA 6-digit OTP verification prompt
+│   └── 2fa_disable.html       # 2FA disable confirmation page
 │
-├── static/
-│   ├── style.css
-│   └── script.js
-│
-└── README.md
+└── README.md                  # Project documentation
 ```
 
 ---
 
-## ⚙️ Installation
+## ⚙️ Installation & Setup
 
-### Clone the repository
-
+### 1. Clone the repository
 ```bash
 git clone https://github.com/vijayshindhe/secure_login_system.git
-```
-
-### Navigate to the project folder
-
-```bash
 cd secure-login-system
 ```
 
-### Create a virtual environment
-
+### 2. Create and activate a virtual environment
 ```bash
+# macOS / Linux
 python3 -m venv venv
-```
-
-### Activate the virtual environment
-
-#### macOS/Linux
-
-```bash
 source venv/bin/activate
-```
 
-#### Windows
-
-```bash
+# Windows
+python -m venv venv
 venv\Scripts\activate
 ```
 
-### Install dependencies
-
+### 3. Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### Run the application
-
+### 4. Run the application
 ```bash
 python app.py
 ```
 
-Open your browser and visit:
-
-```text
-http://127.0.0.1:5000
-```
-
-If port **5000** is already in use, update `app.py` to use another port (for example, `5001`) and open:
-
-```text
-http://127.0.0.1:5001
-```
+Open your browser and visit: `http://127.0.0.1:5002`
 
 ---
 
-## 📷 Screenshots
+## 🔄 Authentication Workflow
 
-Add screenshots of the following pages:
-
-* Home Page
-* Login Page
-* Registration Page
-* Successful Login
-* Dashboard
-* SQLite Database
-* Project Folder Structure
-
----
-
-## 🔄 Project Workflow
-
-1. User registers a new account.
-2. Application validates the input.
-3. Password is hashed using bcrypt.
-4. User information is stored in SQLite.
-5. User logs in with valid credentials.
-6. Flask verifies the password hash.
-7. A secure session is created.
-8. Authenticated users access protected pages.
-9. User logs out, ending the session.
+```
+[ Register / Create Account ]
+            │
+            ▼
+     [ Login Page ]
+            │
+     (Verify Email + Password)
+            │
+    ┌───────┴──────────────────┐
+    ▼                          ▼
+[ 2FA Disabled ]       [ 2FA Enabled ]
+    │                          │
+    │                   Prompt for 6-Digit TOTP Code
+    │                          │
+    │                   (Verify Authenticator App)
+    │                          │
+    └───────────┬──────────────┘
+                ▼
+        [ User Dashboard ]
+                │
+     ┌──────────┴──────────┐
+     ▼                     ▼
+[ Enable 2FA ]       [ Disable 2FA ]
+(Scan QR Code &       (Verify Account
+ Verify 6-digit OTP)   Password)
+```
 
 ---
 
 ## 🎯 Learning Outcomes
 
-Through this project, I gained practical experience with:
-
-* Flask web development
-* Secure authentication
-* Password hashing using bcrypt
-* Session management
-* SQLAlchemy ORM
-* SQLite database integration
-* Input validation
-* Secure coding practices
-* Web application security concepts
-
----
-
-## 🚀 Future Enhancements
-
-* Two-Factor Authentication (2FA)
-* Email Verification
-* Password Reset via Email
-* Google OAuth Login
-* GitHub OAuth Login
-* Account Lockout after Multiple Failed Attempts
-* Login Activity Logs
-* CAPTCHA Integration
-* Docker Deployment
-* PostgreSQL Support
-* JWT Authentication for APIs
-
----
-
-## 📚 References
-
-* Flask Documentation
-* Flask-Login Documentation
-* Flask-Bcrypt Documentation
-* SQLAlchemy Documentation
-* SQLite Documentation
-* OWASP Top 10 Web Application Security Risks
+Through this project, practical experience was gained in:
+* Implementing multi-factor authentication (MFA/2FA) workflows.
+* Integrating RFC 6238 Time-based One-Time Passwords (TOTP).
+* Cryptographic password storage and salt generation.
+* Safeguarding sessions against hijacking and fixation.
+* Building secure full-stack Python Flask web applications.
 
 ---
 
 ## 👨‍💻 Author
 
-**Vijay Kumar Shindhe**
-
+**Vijay Kumar Shindhe**  
 Cybersecurity Enthusiast | Python Developer | Flask Developer
 
 ---
@@ -228,3 +176,4 @@ Cybersecurity Enthusiast | Python Developer | Flask Developer
 ## 📄 License
 
 This project is developed for educational and learning purposes.
+
